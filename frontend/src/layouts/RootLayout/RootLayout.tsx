@@ -116,7 +116,7 @@ export const RootLayout = () => {
             alert(`Claimed ${addPointToUserMutation.data.data.pointsAdded} points for ${selectedUser?.name}`);
         }
         queryClient.invalidateQueries({ queryKey: ['users'] })
-    }, [addPointToUserMutation.isSuccess])
+    }, [addPointToUserMutation.isSuccess, addPointToUserMutation.data, selectedUser?.name, queryClient])
 
     return (
         <div className='root-container'>

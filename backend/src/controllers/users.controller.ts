@@ -1,8 +1,8 @@
-import HTTP_STATUS_CODES from '@src/common/HTTP_STATUS_CODES';
-import { User } from '@src/models/User';
+import HTTP_STATUS_CODES from '@src/common/HttpStatusCodes.js';
+import { User } from '@src/models/User.model.js';
 import type { Request, Response } from 'express';
 
-export const getAllUsers = async (req: Request, res: Response) => {
+export const getAllUsers = async (_req: Request, res: Response) => {
   try {
     const users = await User.find();
     res.status(HTTP_STATUS_CODES.Ok).json({ success: true, data: { users } });
@@ -17,7 +17,7 @@ export const getAllUsers = async (req: Request, res: Response) => {
 };
 
 export const getUser = async (req: Request, res: Response) => {
-  const userID = req.params?.userID;
+  const userID = req.params['userID'];
 
   if (!userID) {
     res.status(HTTP_STATUS_CODES.BadRequest).json({ success: false, error: 'userID is required!' });
@@ -65,7 +65,7 @@ export const createUser = async (req: Request, res: Response) => {
 };
 
 export const addPointsToUser = async (req: Request, res: Response) => {
-  const userID = req.params?.userID;
+  const userID = req.params['userID'];
 
   if (!userID) {
     res.status(HTTP_STATUS_CODES.BadRequest).json({ success: false, error: 'userID is required!' });
