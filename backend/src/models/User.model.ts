@@ -1,14 +1,14 @@
 import mongoose from 'mongoose';
 
 interface IUser {
-    name: string;
-    points: number;
-    pointsHistory: IUserPointsHistory[];
+  name: string;
+  points: number;
+  pointsHistory: IUserPointsHistory[];
 }
 
 interface IUserPointsHistory {
-    pointsAdded: number;
-    timestamp: number;
+  pointsAdded: number;
+  timestamp: number;
 }
 
 const userPointsHistorySchema: mongoose.Schema = new mongoose.Schema<IUserPointsHistory>({

@@ -1,5 +1,5 @@
 import { type FC } from 'react';
-import './Leaderboard.css'
+import './Leaderboard.css';
 import type { User } from '../../types/user.types';
 import { LeaderboardEntry } from '../LeaderboardEntry/LeaderboardEntry';
 
@@ -16,7 +16,7 @@ interface LeaderboardProps {
 
 export const Leaderboard: FC<LeaderboardProps> = ({ entries, selectedUser, onSelectUser }) => {
   return (
-    <div className="leaderboard-container">
+    <div className='leaderboard-container'>
       {entries.length !== 0 ? (
         entries.map((entry) => (
           <LeaderboardEntry
@@ -32,4 +32,4 @@ export const Leaderboard: FC<LeaderboardProps> = ({ entries, selectedUser, onSel
       )}
     </div>
   );
-}
+};

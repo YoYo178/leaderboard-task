@@ -3,14 +3,14 @@
 * {
   margin: 0;
   padding: 0;
-  
+
   box-sizing: border-box;
 
-  font-family: 'Roboto Condensed'
+  font-family: 'Roboto Condensed';
 }
 
 :root {
-  --bgcolor: #6290C3;
-  --container-bgcolor: #EBF5EE;
-  --section-bgcolor: #BFD1E5;
+  --bgcolor: #6290c3;
+  --container-bgcolor: #ebf5ee;
+  --section-bgcolor: #bfd1e5;
 }

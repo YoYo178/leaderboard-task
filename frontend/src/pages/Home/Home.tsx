@@ -1,7 +1,5 @@
-import { RootLayout } from '../../layouts/RootLayout/RootLayout'
+import { RootLayout } from '../../layouts/RootLayout/RootLayout';
 
 export const Home = () => {
-  return (
-    <RootLayout />
-  )
-}
+  return <RootLayout />;
+};

@@ -9,8 +9,7 @@ export const getAllUsers = async (_req: Request, res: Response) => {
   } catch (error) {
     let errorMessage = 'Unknown error, please try again later.';
 
-    if (error instanceof Error)
-      errorMessage = error.message;
+    if (error instanceof Error) errorMessage = error.message;
 
     res.status(HTTP_STATUS_CODES.InternalServerError).json({ success: false, error: errorMessage });
   }
@@ -36,8 +35,7 @@ export const getUser = async (req: Request, res: Response) => {
   } catch (error) {
     let errorMessage = 'Unknown error, please try again later.';
 
-    if (error instanceof Error)
-      errorMessage = error.message;
+    if (error instanceof Error) errorMessage = error.message;
 
     res.status(HTTP_STATUS_CODES.InternalServerError).json({ success: false, error: errorMessage });
   }
@@ -47,7 +45,9 @@ export const createUser = async (req: Request, res: Response) => {
   const { name } = req.body as { name?: string };
 
   if (!name) {
-    res.status(HTTP_STATUS_CODES.BadRequest).json({ success: false, error: 'Field \'name\' is required!' });
+    res
+      .status(HTTP_STATUS_CODES.BadRequest)
+      .json({ success: false, error: "Field 'name' is required!" });
     return;
   }
 
@@ -57,8 +57,7 @@ export const createUser = async (req: Request, res: Response) => {
   } catch (error) {
     let errorMessage = 'Unknown error, please try again later.';
 
-    if (error instanceof Error)
-      errorMessage = error.message;
+    if (error instanceof Error) errorMessage = error.message;
 
     res.status(HTTP_STATUS_CODES.InternalServerError).json({ success: false, error: errorMessage });
   }
@@ -95,8 +94,10 @@ export const addPointsToUser = async (req: Request, res: Response) => {
     await user.save();
 
     res.status(HTTP_STATUS_CODES.Ok).json({
-      success: true, data: {
-        user: { // Don't want to be sending the entire points history on every "claim", so we use (GET /api/users/:userID) for points history
+      success: true,
+      data: {
+        user: {
+          // Don't want to be sending the entire points history on every "claim", so we use (GET /api/users/:userID) for points history
           _id: user._id,
           name: user.name,
           points: user.points,
@@ -107,8 +108,7 @@ export const addPointsToUser = async (req: Request, res: Response) => {
   } catch (error) {
     let errorMessage = 'Unknown error, please try again later.';
 
-    if (error instanceof Error)
-      errorMessage = error.message;
+    if (error instanceof Error) errorMessage = error.message;
 
     res.status(HTTP_STATUS_CODES.InternalServerError).json({ success: false, error: errorMessage });
   }

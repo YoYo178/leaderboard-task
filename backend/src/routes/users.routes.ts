@@ -1,4 +1,9 @@
-import { addPointsToUser, createUser, getAllUsers, getUser } from '@src/controllers/users.controller.js';
+import {
+  addPointsToUser,
+  createUser,
+  getAllUsers,
+  getUser,
+} from '@src/controllers/users.controller.js';
 import { Router } from 'express';
 
 export const UserRouter = Router();

@@ -1,21 +1,29 @@
 import type { FC } from 'react';
-import './LeaderboardEntry.css'
+import './LeaderboardEntry.css';
 import { IoPersonCircleSharp } from 'react-icons/io5';
 import type { User } from '../../types/user.types';
 
 interface LeaderboardEntryProps {
-  user: User
+  user: User;
   position: number;
   onUserSelect: (user: User) => void;
   isSelected?: boolean;
 }
 
-export const LeaderboardEntry: FC<LeaderboardEntryProps> = ({ user, position, onUserSelect, isSelected }) => {
+export const LeaderboardEntry: FC<LeaderboardEntryProps> = ({
+  user,
+  position,
+  onUserSelect,
+  isSelected,
+}) => {
   return (
-    <div className={`leaderboard-entry${isSelected ? ' selected' : ''}`} onClick={() => onUserSelect(user)}>
-      <div className="leaderboard-entry-details">
+    <div
+      className={`leaderboard-entry${isSelected ? ' selected' : ''}`}
+      onClick={() => onUserSelect(user)}
+    >
+      <div className='leaderboard-entry-details'>
         <p>#{position}</p>
-        <div className="leaderboard-entry-user">
+        <div className='leaderboard-entry-user'>
           <div className={`profile-photo`}>
             <IoPersonCircleSharp />
           </div>
@@ -25,4 +33,4 @@ export const LeaderboardEntry: FC<LeaderboardEntryProps> = ({ user, position, on
       <div className={`points`}>{user.points}</div>
     </div>
   );
-}
+};
