@@ -1,0 +1,7 @@
+config
+dist
+logs
+node_modules
+.prettierignore
+.prettierrc
+README.md
